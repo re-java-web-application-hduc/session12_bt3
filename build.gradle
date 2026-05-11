@@ -1,0 +1,71 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.6'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+description = 'ss12_01'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Web
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // Validation
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Test
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+//Phần 1 - Phân tích
+//Vì sao trong Spring Boot thường không cần ghi version cho Dependency?
+//
+//        Trong Spring Boot, khi sử dụng các thư viện thuộc hệ sinh thái Spring, chúng ta thường không cần khai báo version vì:
+//
+//Spring Boot đã có cơ chế quản lý phiên bản tập trung thông qua:
+//        spring-boot-dependencies
+//Plugin:
+//id 'org.springframework.boot'
+//
+//sẽ tự động import bộ dependency version tương thích.
+//
+//        Ví dụ
+//
+//Khai báo:
+//
+//implementation 'org.springframework.boot:spring-boot-starter-validation'
+//
+//không cần:
+//
+//:3.x.x
+//
+//vì Spring Boot tự chọn version phù hợp với:
+//
+//Spring Framework
+//Tomcat
+//Jackson
+//Hibernate
+//Validation API
+//Lợi ích
+//1. Tránh xung đột thư viện
+//
+//Các thư viện đã được Spring Boot kiểm thử tương thích với nhau.
